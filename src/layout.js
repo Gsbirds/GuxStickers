@@ -15,7 +15,7 @@ function rng(seed) {
   };
 }
 
-export const COLUMNS = 7;
+export const COLUMNS = 8;
 
 function gridColumns(n) {
   return Math.max(1, Math.min(n, COLUMNS));
