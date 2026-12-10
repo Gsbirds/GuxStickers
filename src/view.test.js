@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { artBounds, layoutPieces, roamBounds } from "./layout.js";
-import { centerOn, clampView, fitView, MAX_ZOOM, zoomAt } from "./view.js";
+import { artBounds, CELL, layoutPieces, PIECE_WIDTH, roamBounds } from "./layout.js";
+import { centerOn, clampView, fitView, MAX_ZOOM, MIN_PIECE_PX, ROWS_ON_SCREEN, zoomAt } from "./view.js";
 
 const laptop = { w: 1440, h: 900 };
 
@@ -13,13 +13,29 @@ const bounds = roamBounds(pieces);
 const toScreen = (v, x, y) => ({ x: v.x + x * v.z, y: v.y + y * v.z });
 
 describe("fitView", () => {
-  it.each([
+  const screens = [
     ["laptop", { w: 1440, h: 900 }],
     ["big monitor", { w: 2560, h: 1440 }],
     ["small window", { w: 1024, h: 700 }],
-  ])("fits all the art on a %s", (_, screen) => {
+  ];
+
+  it.each(screens)("fits three rows of art in the height of a %s", (_, screen) => {
     const v = fitView(pieces, screen);
-    const b = artBounds(pieces);
+    expect(ROWS_ON_SCREEN * CELL * v.z).toBeLessThanOrEqual(screen.h);
+  });
+
+  it.each(screens)("keeps pieces a decent size on a %s", (_, screen) => {
+    const v = fitView(pieces, screen);
+    const threeRowsZoom = (screen.h * 0.85) / (ROWS_ON_SCREEN * CELL);
+    // Either at least MIN_PIECE_PX wide, or as big as possible while still showing three rows.
+    expect(PIECE_WIDTH * v.z).toBeGreaterThanOrEqual(Math.min(MIN_PIECE_PX, PIECE_WIDTH * threeRowsZoom) - 0.001);
+  });
+
+  it("shows all the art when there isn't much of it", () => {
+    const few = layoutPieces({ "./art/a.png": "/a", "./art/b.png": "/b", "./art/c.png": "/c" });
+    const screen = { w: 1440, h: 900 };
+    const v = fitView(few, screen);
+    const b = artBounds(few);
     const topLeft = toScreen(v, b.x1, b.y1);
     const bottomRight = toScreen(v, b.x2, b.y2);
 
@@ -27,6 +43,17 @@ describe("fitView", () => {
     expect(topLeft.y).toBeGreaterThanOrEqual(0);
     expect(bottomRight.x).toBeLessThanOrEqual(screen.w);
     expect(bottomRight.y).toBeLessThanOrEqual(screen.h);
+  });
+
+  it("starts at the top row when there are more than three rows", () => {
+    const lots = {};
+    for (let i = 1; i <= 40; i++) lots[`./art/p${String(i).padStart(2, "0")}.png`] = `/p${i}`;
+    const tall = layoutPieces(lots);
+    const screen = { w: 1440, h: 900 };
+    const v = fitView(tall, screen);
+    const top = toScreen(v, 0, artBounds(tall).y1).y;
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(top).toBeLessThan(screen.h * 0.2);
   });
 
   it("never zooms in past 100%, even with one piece", () => {

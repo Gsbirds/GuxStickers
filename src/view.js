@@ -1,20 +1,27 @@
-import { artBounds } from "./layout.js";
+import { artBounds, CELL, PIECE_WIDTH } from "./layout.js";
 
 export const MIN_ZOOM = 0.15;
 export const MAX_ZOOM = 2.5;
-const MIN_START_ZOOM = 0.15;
 
-// Starting view: zoomed so all the art fits, centered on screen.
+export const ROWS_ON_SCREEN = 3;
+// Pieces start at least this wide on screen, unless that would cut off the three rows.
+export const MIN_PIECE_PX = 200;
+
+// Starting view: zoomed so three rows fill the screen height. If all the art
+// fits across at that size it's shown whole; otherwise you pan sideways.
 export function fitView(pieces, screen) {
   const b = artBounds(pieces);
   const bw = b.x2 - b.x1;
   const bh = b.y2 - b.y1;
-  const z = Math.min(1, Math.max(MIN_START_ZOOM, Math.min((screen.w * 0.94) / bw, (screen.h * 0.8) / bh)));
-  return {
-    z,
-    x: screen.w / 2 - (b.x1 + bw / 2) * z,
-    y: screen.h / 2 - (b.y1 + bh / 2) * z,
-  };
+
+  const rowsFit = (screen.h * 0.85) / Math.min(bh, ROWS_ON_SCREEN * CELL);
+  const widthFit = (screen.w * 0.94) / bw;
+  const z = Math.min(1, rowsFit, Math.max(widthFit, MIN_PIECE_PX / PIECE_WIDTH));
+
+  // Taller than the screen: start at the top row instead of the middle.
+  const y = bh * z <= screen.h ? screen.h / 2 - (b.y1 + bh / 2) * z : screen.h * 0.07 - b.y1 * z;
+
+  return { z, x: screen.w / 2 - (b.x1 + bw / 2) * z, y };
 }
 
 // Smallest zoom where the whole eye area still fits on screen.

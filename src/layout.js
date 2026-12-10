@@ -1,6 +1,7 @@
 export const HUES = [310, 150, 185, 55, 335, 270, 20, 95];
-const CELL = 700;
-const PIECE_WIDTH = 400;
+export const CELL = 600;
+export const PIECE_WIDTH = 440;
+const JITTER = 100;
 
 const EYE_COUNT = 70;
 const EYE_ART_MARGIN = 70;
@@ -39,8 +40,8 @@ export function layoutPieces(originals, thumbs = {}, info = {}) {
       thumb: thumbs[path] || src,
       name: meta.title || slug.replace(/[-_]+/g, " "),
       meta,
-      x: (i % cols) * CELL + (r() - 0.5) * 180,
-      y: Math.floor(i / cols) * CELL + (r() - 0.5) * 180,
+      x: (i % cols) * CELL + (r() - 0.5) * JITTER,
+      y: Math.floor(i / cols) * CELL + (r() - 0.5) * JITTER,
       w: PIECE_WIDTH,
       rot: (r() - 0.5) * 8,
       depth: 0.7 + r() * 0.6,

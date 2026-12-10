@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildEyes, COLUMNS, layoutPieces, roamBounds } from "./layout.js";
-
-const CELL = 700;
+import { buildEyes, CELL, COLUMNS, layoutPieces, roamBounds } from "./layout.js";
 
 function fakeArt(count) {
   const files = {};
@@ -25,7 +23,7 @@ describe("layoutPieces", () => {
     expect(new Set(pieces.map((p) => p.slug)).size).toBe(21);
   });
 
-  it(`lays 21 pieces out ${COLUMNS} wide and 3 tall`, () => {
+  it(`lays 21 pieces out ${COLUMNS} columns wide and 3 rows tall`, () => {
     const cols = new Set(pieces.map((p) => Math.round(p.x / CELL)));
     const rows = new Set(pieces.map((p) => Math.round(p.y / CELL)));
     expect(cols.size).toBe(COLUMNS);
