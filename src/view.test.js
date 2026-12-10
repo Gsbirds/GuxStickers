@@ -127,7 +127,7 @@ describe("centerOn", () => {
   it("puts the middle of a piece in the middle of the screen", () => {
     const p = pieces[10];
     const v = centerOn({ z: 0.6, x: 0, y: 0 }, p, laptop);
-    const middle = toScreen(v, p.x + p.w / 2, p.y + p.w / 2);
+    const middle = toScreen(v, p.x + p.w / 2, p.y + p.h / 2);
     expect(middle.x).toBeCloseTo(laptop.w / 2);
     expect(middle.y).toBeCloseTo(laptop.h / 2);
   });

@@ -8,9 +8,11 @@ const originals = import.meta.glob("./art/*.{png,PNG}", {
 });
 
 // The originals are ~3300px wide, far more than the gallery needs.
+// as=metadata also gives each thumbnail's width and height, so the layout
+// knows the real shape of every piece.
 const thumbs = import.meta.glob("./art/*.{png,PNG}", {
   eager: true,
-  query: "?w=900&format=webp",
+  query: "?w=900&format=webp&as=metadata",
   import: "default",
 });
 

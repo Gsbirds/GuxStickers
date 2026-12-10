@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buildEyes, CELL, COLUMNS, layoutPieces, roamBounds } from "./layout.js";
+import {
+  buildEyes,
+  CELL,
+  COLUMNS,
+  EYE_ART_MARGIN,
+  EYE_COUNT,
+  layoutPieces,
+  OUTER_EYE_COUNT,
+  roamBounds,
+} from "./layout.js";
 
 function fakeArt(count) {
   const files = {};
@@ -10,8 +19,7 @@ function fakeArt(count) {
   return files;
 }
 
-// The space a piece can take up, using the same 1.3x height allowance as the eye placement.
-const artBox = (p) => ({ x1: p.x, y1: p.y, x2: p.x + p.w, y2: p.y + p.w * 1.3 });
+const artBox = (p) => ({ x1: p.x, y1: p.y, x2: p.x + p.w, y2: p.y + p.h });
 const eyeBox = (e) => ({ x1: e.x, y1: e.y, x2: e.x + e.size, y2: e.y + e.size * 0.62 });
 const overlaps = (a, b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
 
@@ -69,12 +77,41 @@ describe("layoutPieces", () => {
 });
 
 describe("buildEyes", () => {
-  const pieces = layoutPieces(fakeArt(21));
+  // Mix of the two thumbnail shapes the real art uses: landscape and portrait.
+  const art = fakeArt(24);
+  const thumbs = {};
+  Object.keys(art).forEach((path, i) => {
+    thumbs[path] = { src: `/t${i}.webp`, width: 900, height: i % 3 === 0 ? 695 : 1165 };
+  });
+  const pieces = layoutPieces(art, thumbs);
   const eyes = buildEyes(pieces);
 
-  it("places a good number of eyes", () => {
-    expect(eyes.length).toBeGreaterThan(30);
-    expect(eyes.length).toBeLessThanOrEqual(70);
+  const keepOut = pieces.map((p) => ({
+    x1: p.x - EYE_ART_MARGIN,
+    y1: p.y - EYE_ART_MARGIN,
+    x2: p.x + p.w + EYE_ART_MARGIN,
+    y2: p.y + p.h + EYE_ART_MARGIN,
+  }));
+  const left = Math.min(...keepOut.map((b) => b.x1));
+  const right = Math.max(...keepOut.map((b) => b.x2));
+  const top = Math.min(...keepOut.map((b) => b.y1));
+  const bottom = Math.max(...keepOut.map((b) => b.y2));
+  const isOuter = (e) => {
+    const b = eyeBox(e);
+    return b.x2 <= left || b.x1 >= right || b.y2 <= top || b.y1 >= bottom;
+  };
+
+  it("never places more than EYE_COUNT eyes", () => {
+    expect(eyes.length).toBeLessThanOrEqual(EYE_COUNT);
+  });
+
+  it("caps the eyes in the bands around the art", () => {
+    expect(eyes.filter(isOuter).length).toBeLessThanOrEqual(OUTER_EYE_COUNT);
+  });
+
+  it("puts most eyes between the pieces", () => {
+    const between = eyes.filter((e) => !isOuter(e)).length;
+    expect(between).toBeGreaterThan(eyes.length / 2);
   });
 
   it("never puts an eye on top of or under a piece", () => {

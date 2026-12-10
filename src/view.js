@@ -61,6 +61,6 @@ export function centerOn(v, piece, screen) {
   return {
     z: v.z,
     x: screen.w / 2 - (piece.x + piece.w / 2) * v.z,
-    y: screen.h / 2 - (piece.y + piece.w / 2) * v.z,
+    y: screen.h / 2 - (piece.y + piece.h / 2) * v.z,
   };
 }
