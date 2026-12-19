@@ -1,6 +1,6 @@
 import { ARTIST } from "../artist.js";
 
-const shops = ARTIST.links.filter((link) => link.label === "Patreon" || link.label === "Etsy");
+const shops = ARTIST.links.filter((link) => link.label === "Patreon");
 
 const year = new Date().getFullYear();
 

@@ -53,7 +53,7 @@ describe("layoutPieces", () => {
 
   it("takes titles from info.json and falls back to the file name", () => {
     const info = {
-      _default: { artist: "Gabby Burgard", availability: "Patreon and Etsy" },
+      _default: { artist: "Gabby Burgard", availability: "Patreon" },
       "piece-01.png": { title: "Eye Beast", price: "$25" },
     };
     const [first, second] = layoutPieces(fakeArt(2), {}, info);
@@ -61,7 +61,7 @@ describe("layoutPieces", () => {
     expect(first.name).toBe("Eye Beast");
     expect(first.meta).toMatchObject({ artist: "Gabby Burgard", price: "$25" });
     expect(second.name).toBe("piece 02");
-    expect(second.meta.availability).toBe("Patreon and Etsy");
+    expect(second.meta.availability).toBe("Patreon");
   });
 
   it("uses the thumbnail when there is one and the original otherwise", () => {
