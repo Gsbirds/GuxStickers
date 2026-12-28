@@ -309,6 +309,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.25em;
   font-size: 13px;
+  font-weight: 700;
   box-shadow: 0 0 24px hsl(var(--h) 100% 60% / 0.8);
 }
 .buy:hover { background: #fff; }

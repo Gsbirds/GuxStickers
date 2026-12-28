@@ -29,7 +29,16 @@ function loadShopifyUI() {
   return uiPromise;
 }
 
+// Same look as the site's other buttons (.buy in styles.css).
+const siteFont = {
+  "font-family": '"Courier New", ui-monospace, monospace',
+  "font-size": "13px",
+  "font-weight": "bold",
+  "letter-spacing": "0.25em",
+  "text-transform": "uppercase",
+};
 const pink = {
+  ...siteFont,
   "background-color": "#e4269d",
   ":hover": { "background-color": "#cd228d", color: "#ffffff" },
   ":focus": { "background-color": "#cd228d" },
@@ -48,7 +57,7 @@ const options = {
         ":hover": { "background-color": "#cd228d" },
         ":focus": { "background-color": "#cd228d" },
       },
-      count: { color: "#ffffff", ":hover": { color: "#ffffff" } },
+      count: { ...siteFont, color: "#ffffff", ":hover": { color: "#ffffff" } },
       iconPath: { fill: "#ffffff" },
     },
   },
@@ -56,13 +65,13 @@ const options = {
     styles: {
       product: { "text-align": "left" },
       buttonWrapper: { "margin-top": "0" },
-      button: { ...pink, "margin-top": "0" },
+      button: { ...pink, "margin-top": "0", "white-space": "nowrap" },
     },
     contents: { img: false, imgWithCarousel: false, title: false, price: false, description: false },
-    text: { button: "Add to cart" },
+    text: { button: "Add sticker to cart" },
     buttonDestination: "cart",
     layout: "vertical",
-    width: "160px",
+    width: "292px",
   },
   modalProduct: {
     contents: { img: false, imgWithCarousel: true },

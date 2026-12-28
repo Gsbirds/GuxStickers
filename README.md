@@ -38,6 +38,8 @@ To give a piece a title, price, etc., add it to `src/art/info.json` using the ex
 }
 ```
 
+Every piece is listed as a sticker, 2.5 to 5 inches. To give one piece its exact size, add `"size": "3 inches"` to its entry.
+
 Anything you leave out falls back to `_default`. If there's no title it just uses the file name.
 
 ## Where stuff lives

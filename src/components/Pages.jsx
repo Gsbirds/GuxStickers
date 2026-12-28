@@ -35,6 +35,8 @@ function Page({ hue, label, onBack, onBackdropClick, children }) {
 export function ArtPage({ piece, onBack }) {
   const { meta, name, src, hue } = piece;
   const details = [
+    ["Product", meta.product],
+    ["Size", meta.size],
     ["Artist", meta.artist],
     ["Available", meta.availability],
     ["Price", meta.price],
@@ -88,8 +90,7 @@ export function AboutPage({ onBack }) {
 
         <section className="about-bio">
           <p>
-            I draw monsters, tentacles, eyeballs, and animals in neon colors. A lot of them end
-            up as stickers and prints.
+            I draw monsters, tentacles, eyeballs, and animals normally in bright colors. Most of them end up as stickers.
           </p>
           <p>
             I'm also a fullstack developer, and I built this site. My portfolio has the code
