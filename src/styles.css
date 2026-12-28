@@ -315,8 +315,12 @@ body {
 .shops {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 14px;
+  margin-top: 36px;
 }
+.shops .buy { margin-top: 0; }
+.shopify-buy { min-height: 42px; }
 @media (max-width: 760px) {
   .art-layout { grid-template-columns: 1fr; gap: 32px; }
 }
@@ -350,16 +354,17 @@ body {
   letter-spacing: 0.3em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #07030f;
+  color: #ffffff;
   font-weight: 700;
-  background: #ff3ee8;
-  border: 1px solid #ff3ee8;
-  box-shadow: 0 0 18px rgba(255, 62, 232, 0.6);
+  background: #e4269d;
+  border: 1px solid #e4269d;
+  border-radius: 3px;
+  box-shadow: 0 0 18px rgba(228, 38, 157, 0.6);
   cursor: pointer;
 }
 .nav-about:hover {
-  background: #fff;
-  border-color: #fff;
+  background: #cd228d;
+  border-color: #cd228d;
 }
 
 .about {

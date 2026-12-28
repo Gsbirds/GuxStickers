@@ -1,4 +1,5 @@
 import { ARTIST } from "../artist.js";
+import { BuyButton } from "./BuyButton.jsx";
 
 const shops = ARTIST.links.filter((link) => link.label === "Patreon");
 
@@ -58,6 +59,7 @@ export function ArtPage({ piece, onBack }) {
             ))}
           </dl>
           <div className="shops">
+            {meta.shopifyId && <BuyButton productId={meta.shopifyId} />}
             {shops.map((shop) => (
               <a key={shop.label} className="buy" href={shop.url} target="_blank" rel="noopener noreferrer">
                 {shop.label} →

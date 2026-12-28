@@ -14,3 +14,11 @@ export const ARTIST = {
     },
   ],
 };
+
+// Shopify Buy Button settings. The storefront access token is meant to be
+// public: it can only read products and create carts.
+export const SHOPIFY = {
+  domain: "etb0jd-yn.myshopify.com",
+  storefrontAccessToken: "0de04f137ca1d624de98989cb86642a9",
+  sdk: "https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js",
+};
