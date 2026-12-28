@@ -73,17 +73,20 @@ export function BuyButton({ productId }) {
   const node = useRef(null);
 
   useEffect(() => {
+    const el = node.current;
     let cancelled = false;
     let component;
     loadShopifyUI()
-      .then((ui) =>
-        ui.createComponent("product", {
+      .then((ui) => {
+        // The page may have closed while Shopify's script was loading.
+        if (cancelled) return null;
+        return ui.createComponent("product", {
           id: productId,
-          node: node.current,
+          node: el,
           moneyFormat: "${{amount}}",
           options,
-        }),
-      )
+        });
+      })
       .then((c) => {
         component = c;
         if (cancelled) c?.destroy?.();
@@ -92,7 +95,7 @@ export function BuyButton({ productId }) {
     return () => {
       cancelled = true;
       component?.destroy?.();
-      if (node.current) node.current.innerHTML = "";
+      el.innerHTML = "";
     };
   }, [productId]);
 
