@@ -5,6 +5,7 @@ import { centerOn, clampView, fitView, fitZoom, MIN_ZOOM, zoomAt } from "./view.
 // import Tentacles from "./components/Tentacles.jsx";
 import Eyes from "./components/Eyes.jsx";
 import { AboutPage, ArtPage, Copyright } from "./components/Pages.jsx";
+import { preloadShopify } from "./components/BuyButton.jsx";
 
 const DRAG_THRESHOLD = 6;
 const PARALLAX = 0.15;
@@ -44,6 +45,7 @@ export default function App() {
   }, [hash, pieces]);
   const showAbout = hash === "#/about";
   const pageOpen = !!activePiece || showAbout;
+  useEffect(() => preloadShopify(), []);
 
   const goHome = () => {
     drag.current = null;

@@ -29,6 +29,18 @@ function loadShopifyUI() {
   return uiPromise;
 }
 
+// Start loading Shopify while the visitor browses the gallery, so the first
+// sticker page doesn't wait for the script. Runs when the browser is idle.
+export function preloadShopify() {
+  const start = () => loadShopifyUI().catch(() => {});
+  if (window.requestIdleCallback) {
+    const id = requestIdleCallback(start, { timeout: 3000 });
+    return () => cancelIdleCallback(id);
+  }
+  const id = setTimeout(start, 1500);
+  return () => clearTimeout(id);
+}
+
 // Same look as the site's other buttons (.buy in styles.css).
 const siteFont = {
   "font-family": '"Courier New", ui-monospace, monospace',
